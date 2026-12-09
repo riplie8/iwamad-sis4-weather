@@ -4,7 +4,9 @@ import { StatusBar } from 'expo-status-bar';
 import { RecentSearchesProvider } from '../src/storage/RecentSearchesContext';
 import { useTheme } from '../src/theme';
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { networkMode: 'always' } },
+});
 
 export default function RootLayout() {
   const theme = useTheme();
